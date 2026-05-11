@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Sudoku Puzzle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scene-glow scene-glow-left"></div>
+  <div class="scene-glow scene-glow-right"></div>
+
+  <main class="app-shell">
+    <section class="hero-panel">
+      <p class="eyebrow">Interactive 3D Logic Game</p>
+      <h1>Sudoku with depth, motion, and three skill levels.</h1>
+      <p class="hero-copy">
+        Rotate through beginner, intermediate, and advanced puzzles in a 3D-inspired interface.
+        Fill every row, column, and 3x3 box with digits 1 to 9.
+      </p>
+
+      <div class="controls-card">
+        <div class="difficulty-group" role="group" aria-label="Difficulty levels">
+          <button class="difficulty-btn active" data-difficulty="beginner">Beginner</button>
+          <button class="difficulty-btn" data-difficulty="intermediate">Intermediate</button>
+          <button class="difficulty-btn" data-difficulty="advanced">Advanced</button>
+        </div>
+
+        <div class="action-row">
+          <button id="new-game-btn" class="primary-btn">New Puzzle</button>
+          <button id="check-btn" class="secondary-btn">Check Board</button>
+          <button id="solve-btn" class="secondary-btn">Solve</button>
+          <button id="reset-btn" class="secondary-btn">Reset</button>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-chip">
+            <span class="status-label">Difficulty</span>
+            <strong id="difficulty-label">Beginner</strong>
+          </article>
+          <article class="status-chip">
+            <span class="status-label">Mistakes</span>
+            <strong id="mistake-count">0</strong>
+          </article>
+          <article class="status-chip">
+            <span class="status-label">Completion</span>
+            <strong id="completion-label">0 / 81</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-panel">
+      <div class="board-stage">
+        <div class="board-halo"></div>
+        <div class="board-3d-wrap">
+          <div class="board-surface">
+            <div id="sudoku-board" class="sudoku-board" aria-label="Sudoku board"></div>
+          </div>
+        </div>
+      </div>
+      <p id="message" class="message" aria-live="polite">Choose a level and start solving.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
